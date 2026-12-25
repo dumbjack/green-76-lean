@@ -1,0 +1,85 @@
+version: "v0.4"
+
+project:
+  name: "Ben Green's Open Problem #76 (Subset Variant — Pach–Tardos Epsilon-Net Lower Bound)"
+  description: >-
+    Unconditional Lean 4.36.0 formalization of the subset variant of Ben Green's
+    Open Problem #76 (Green76.green_76.variants.subset), proving that no constant
+    k guarantees a half-size subset A' ⊆ A hitting all k-rich axis-aligned
+    rectangles, via the Pach–Tardos (2013) Lemma 4.1 (arXiv Lemma 3.1) binary
+    tree probabilistic/counting construction. Matches
+    FormalConjectures/GreensOpenProblems/76.lean in google-deepmind/formal-conjectures.
+  authors: ["洪浩淼 (Hong Haomiao)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
+
+classification:
+  arxiv: ["math.CO", "cs.CG"]
+  msc2020: ["52C10", "05D05", "05D40"]
+
+sources:
+  - title: "Tight lower bounds for the size of epsilon-nets (János Pach and Gábor Tardos, J. Amer. Math. Soc. 26(3), 2013, 645–658)"
+    authors: ["János Pach", "Gábor Tardos"]
+    location: "https://arxiv.org/abs/1012.1240"
+    type: "paper"
+    relationship: formalizes
+    author_endorsement: "not-contacted"
+    note: "Lemma 4.1 (Lemma 3.1 in arXiv:1012.1240v1) constructs a finite point set A in ℝ² with no half-size subset hitting every k-rich axis-aligned rectangle."
+  - title: "100 Open Problems (Ben Green, Problem 76)"
+    authors: ["Ben Green"]
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+    type: "paper"
+    relationship: background
+    author_endorsement: "not-contacted"
+    note: "Problem 76 on weak epsilon-nets for axis-aligned rectangles and Alon's remark that requiring A' ⊆ A makes the statement false for every constant k."
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/76.lean)"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/76.lean"
+    type: "repository"
+    relationship: adapts
+    note: "Reference Formal Conjectures statement; Challenge.lean mirrors Green76.HitsRichRectangles and Green76.green_76.variants.subset verbatim."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Unconditionally proves Green76.green_76.variants.subset via a self-contained
+    finite Finset/Nat counting implementation of the Pach–Tardos (2013) binary-bit
+    construction on Fin n → Fin T → Bool: dyadic prefix intervals, greedy disjoint
+    k-block partitioning on each stage fiber, exact avoidance counting over
+    disjoint sets, multi-stage survival induction, elementary Nat Bernoulli
+    inequality, and union bound over all subsets I ⊆ Fin n of size at most n / 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["AI-assisted Lean 4 formalization"]
+      framework: "AI-assisted Lean 4 proof development and Lean 4.36.0 Palomar packaging"
+      tool_setup: "Lean 4.36.0 build, Comparator check, and axiom audit."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "GCP Linux CPU (16 vCPU, 62 GiB RAM)"
+      prompting_notes: "Formalize the Pach–Tardos (2013) Lemma 4.1 / arXiv Lemma 3.1 proof of Green76.green_76.variants.subset in Lean 4.36.0 and verify via Comparator."
+  spend_usd: "not tracked"
+  notes: "洪浩淼 (Hong Haomiao) (GitHub: dumbjack) selected the problem, verified statement alignment against Formal Conjectures, supervised the workflow, and packaged/maintains the repository. The proof was developed with AI assistance and verified by the Lean 4.36.0 kernel and Comparator; no independent human mathematical review is claimed."
+
+fidelity:
+  divergences: "None; Challenge.lean mirrors Green76.HitsRichRectangles and Green76.green_76.variants.subset verbatim from FormalConjectures/GreensOpenProblems/76.lean using standard Mathlib definitions."
+
+review:
+  status: "Machine-checked; no independent human mathematical review claimed"
+  reviewers: []
+  notes: "Built cleanly on Lean 4.36.0 with module headers on all Lean source files, zero sorry and zero warnings in Solution, and only the three standard Lean axioms."
+
+alignment:
+  namespace: Green76
+  statements:
+    - source: "Formal Conjectures Green76.green_76.variants.subset"
+      lean: "Green76.green_76.variants.subset"
+      module: "Solution"
+      status: "complete"
+
+acknowledgements: "János Pach, Gábor Tardos, Noga Alon, Ben Green, Formal Conjectures authors, Lean and Mathlib contributors."
