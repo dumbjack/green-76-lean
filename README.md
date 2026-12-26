@@ -32,3 +32,7 @@ The proof formalizes Lemma 4.1 of János Pach and Gábor Tardos, *Tight lower bo
 
 - **Author / Maintainer**: 洪浩淼 (Hong Haomiao)
 - **License**: Apache-2.0 (see `LICENSE`)
+
+## Proof development
+
+Hong Haomiao (洪浩淼) directed the project and maintains this repository. Gemini Neon generated and debugged the Lean proofs. Agents checked the target statements and ran the verification workflow.
